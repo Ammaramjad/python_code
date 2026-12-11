@@ -76,6 +76,17 @@ test("odd runs are marked in the fictional period rules", () => {
   assert.equal(odd && even, true);
 });
 
+test("theme stylesheet restacks the shell, fare cards, and tables", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../public/preview.css"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
+  assert.match(html, /href="\/preview.css"/);
+  assert.match(css, /@media \(max-width: 820px\)/);
+  assert.match(css, /html\[data-design="fuse"\] #app \.shell \{\s*display: block !important;/);
+  assert.match(css, /\.fx-kpis \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important;/);
+  assert.match(css, /overflow-x: auto !important/);
+  assert.match(css, /@media \(max-width: 560px\)/);
+});
+
 test("client keeps the leave deep link and drops the duplicate month heading", () => {
   const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
   assert.match(html, /get\('view'\)/);
