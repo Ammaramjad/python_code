@@ -435,3 +435,157 @@ html:not(#theme-override) #app .shell main .mo-btn:not(.mo-light) {
   color: #ffffff !important;
   border-color: #0f6e6b !important;
 }
+
+/* Whole-theme viewport contract. Later and more specific than the fuse shell rules. */
+html {
+  overflow-x: clip;
+}
+html body #app,
+html body #app .shell,
+html body #app .workspace,
+html body #app .content,
+html body #app .module-surface,
+html body #app .fx-page,
+html body #app .fx-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+html body #app img,
+html body #app svg,
+html body #app canvas,
+html body #app video,
+html body #app .leaflet-container {
+  max-width: 100%;
+}
+html body #app :is(input, select, textarea) {
+  max-width: 100%;
+}
+html body #app :is(.fx-scroll, .mo-scroll, .sc-table-wrap, .driver-schedule, .account-register, .report-register) {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+@media (max-width: 1100px) {
+  html[data-design="fuse"] #app .fx-page:has(.fx-run-filters) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] #app .report-desk {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] #app .report-desk > .mo-tools:first-child {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}
+
+@media (max-width: 820px) {
+  html[data-design="fuse"] #app .shell {
+    display: block !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+  html[data-design="fuse"] #app .shell .workspace,
+  html[data-design="fuse"] #app .shell .workspace > .content,
+  html[data-design="fuse"] #app .shell .dispatch-header {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html[data-design="fuse"] #app .shell .dispatch-header {
+    height: auto !important;
+    min-height: 0 !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  html[data-design="fuse"] #app .shell .dispatch-header h1 {
+    font-size: clamp(22px, 6vw, 32px) !important;
+  }
+  html[data-design="fuse"] #app .shell .dispatch-header .page-primary {
+    max-width: 100% !important;
+    margin-inline-start: 0 !important;
+  }
+  html[data-design="fuse"] #app .shell .tao-toolbar {
+    height: auto !important;
+    min-height: 56px !important;
+    flex-wrap: wrap !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  html[data-design="fuse"] #app .fx-split,
+  html[data-design="fuse"] #app .tb-leave-board,
+  html[data-design="fuse"] #app .admincols,
+  html[data-design="fuse"] #app .schedule-summary {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] #app .fx-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  html[data-design="fuse"] #app .fx-period,
+  html[data-design="fuse"] #app .fx-service-nav,
+  html[data-design="fuse"] #app .fx-pager,
+  html[data-design="fuse"] #app .hub-nav,
+  html[data-design="fuse"] #app .schedule-views,
+  html[data-design="fuse"] #app .board-tabs,
+  html[data-design="fuse"] #app .account-register header {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+  }
+  html[data-design="fuse"] #app .fx-bars > div,
+  html[data-design="fuse"] #app .fx-bars > .fx-bar-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  html[data-design="fuse"] #app .run-board {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] #app .run-pair {
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] #app .run-pair .run-ticket.lane-2 {
+    grid-column: 2;
+  }
+  html[data-design="fuse"] body :is(dialog, .choice-box, .mo-dialog, .sc-dialog, .fx-export-dialog) {
+    width: min(560px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+    box-sizing: border-box !important;
+  }
+  html[data-design="fuse"] body #app main.auth:has(.ref-poster) {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] body #app main.auth .ref-poster,
+  html[data-design="fuse"] body #app main.auth .ref-signin {
+    grid-column: auto !important;
+    width: min(100%, 480px) !important;
+  }
+  html[data-design="fuse"] #app .fare-panel form,
+  html[data-design="fuse"] #app .driver-entry,
+  html[data-design="fuse"] #app .ops-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-design="fuse"] #app .fx-kpis,
+  html[data-design="fuse"] #app .dispatch-summary {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-design="fuse"] #app .fx-card {
+    padding: 12px !important;
+  }
+  html[data-design="fuse"] #app .sc-week button b {
+    font-size: 14px !important;
+  }
+  html[data-design="fuse"] #app .report-desk > .mo-tools:first-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
