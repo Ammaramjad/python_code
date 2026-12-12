@@ -1,0 +1,33 @@
+# Bind databases and the API to localhost. Put TLS in front of the web port
+# on the NAS. Do not publish Synology DSM, Postgres, Redis, or a GPU service.
+services:
+  web:
+    build: ./apps/web
+    ports:
+      - "8080:80"
+  api:
+    build: ./apps/api
+    environment:
+      RTX_DB: /data/robotwin.sqlite
+    volumes:
+      - robotwin-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in an env file}
+      POSTGRES_DB: robotwin
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./deploy/schema.sql:/docker-entrypoint-initdb.d/001.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  robotwin-data:
+  pg-data:
